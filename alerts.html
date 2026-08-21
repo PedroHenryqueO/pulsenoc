@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PulseNOC - Alertas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-900 text-white font-sans">
+
+    <!-- Navegação -->
+    <nav class="bg-slate-800 p-4 border-b border-slate-700 flex justify-between items-center">
+        <div class="text-2xl font-bold text-sky-400">PulseNOC 📈</div>
+        <div class="flex gap-4">
+            <a href="index.html" class="text-slate-300 hover:text-white">Dashboard</a>
+            <a href="alerts.html" class="text-white font-semibold">Alertas</a>
+            <a href="login.html" class="text-slate-300 hover:text-white">Sair</a>
+        </div>
+    </nav>
+
+    <!-- Conteúdo de Alertas -->
+    <main class="p-8">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-3xl font-semibold">Central de Alertas</h1>
+            <button class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded text-sm transition">
+                Atualizar Dados
+            </button>
+        </div>
+        
+        <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700">
+            <table class="w-full text-left border-collapse">
+                <thead class="bg-slate-900/50">
+                    <tr>
+                        <th class="py-3 px-4 text-slate-300 font-medium">Data / Hora</th>
+                        <th class="py-3 px-4 text-slate-300 font-medium">Host</th>
+                        <th class="py-3 px-4 text-slate-300 font-medium">IP</th>
+                        <th class="py-3 px-4 text-slate-300 font-medium">Incidente</th>
+                        <th class="py-3 px-4 text-slate-300 font-medium">Status</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-700">
+                    <tr class="hover:bg-slate-700/50 transition">
+                        <td class="py-3 px-4">20/08/2026 10:15</td>
+                        <td class="py-3 px-4 font-mono text-sky-400">SW-CORE-DC</td>
+                        <td class="py-3 px-4 font-mono text-sm">10.0.0.1</td>
+                        <td class="py-3 px-4">Queda de energia na PDU A</td>
+                        <td class="py-3 px-4"><span class="bg-red-500/20 text-red-500 px-2 py-1 rounded text-xs font-bold uppercase">Crítico</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-700/50 transition">
+                        <td class="py-3 px-4">20/08/2026 09:42</td>
+                        <td class="py-3 px-4 font-mono text-sky-400">RTR-BORDA-01</td>
+                        <td class="py-3 px-4 font-mono text-sm">192.168.254.2</td>
+                        <td class="py-3 px-4">Latência > 150ms no link ISP-1</td>
+                        <td class="py-3 px-4"><span class="bg-yellow-500/20 text-yellow-500 px-2 py-1 rounded text-xs font-bold uppercase">Aviso</span></td>
+                    </tr>
+                    <tr class="hover:bg-slate-700/50 transition">
+                        <td class="py-3 px-4">20/08/2026 08:30</td>
+                        <td class="py-3 px-4 font-mono text-sky-400">FW-PFSENSE</td>
+                        <td class="py-3 px-4 font-mono text-sm">10.0.0.254</td>
+                        <td class="py-3 px-4">Sincronização de regras concluída</td>
+                        <td class="py-3 px-4"><span class="bg-blue-500/20 text-blue-500 px-2 py-1 rounded text-xs font-bold uppercase">Info</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+</body>
+</html>
