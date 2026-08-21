@@ -15,4 +15,4 @@ Nesta etapa inicial (prototipagem estática), foram utilizadas:
 - Tailwind CSS (via CDN para estilização rápida e responsiva)
 
 ## Telas (Protótipos Estáticos)
-*(Adicione aqui capturas de tela das suas páginas HTML quando estiverem prontas)*
+![Dashboard do PulseNOC](preview.png)
