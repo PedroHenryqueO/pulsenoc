@@ -10,3 +10,7 @@ outputs/
 # Referências e cópias locais, preservadas fora da publicação.
 docs/referencias/
 docs/prototypes/original/
+
+# Documentos e materiais locais.
+docs/
+output/
