@@ -1,0 +1,19 @@
+ALTER TABLE "Device" ADD COLUMN "monitorMethod" TEXT NOT NULL DEFAULT 'none';
+ALTER TABLE "Device" ADD COLUMN "monitorPort" INTEGER;
+ALTER TABLE "Device" ADD COLUMN "checkedAt" DATETIME;
+ALTER TABLE "Device" ADD COLUMN "stateSince" DATETIME;
+ALTER TABLE "Device" ADD COLUMN "latencyMs" REAL;
+ALTER TABLE "Device" ADD COLUMN "failureCount" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Device" ADD COLUMN "probeRevision" INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE "Alert" ADD COLUMN "source" TEXT NOT NULL DEFAULT 'manual';
+ALTER TABLE "Alert" ADD COLUMN "resolvedAt" DATETIME;
+CREATE TABLE "Check" (
+  "id" INTEGER NOT NULL PRIMARY KEY AUTOINCREMENT,
+  "deviceId" INTEGER NOT NULL,
+  "success" BOOLEAN NOT NULL,
+  "latencyMs" REAL,
+  "detail" TEXT NOT NULL,
+  "checkedAt" DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT "Check_deviceId_fkey" FOREIGN KEY ("deviceId") REFERENCES "Device" ("id") ON DELETE CASCADE ON UPDATE CASCADE
+);
+CREATE INDEX "Check_deviceId_checkedAt_idx" ON "Check"("deviceId", "checkedAt");

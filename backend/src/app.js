@@ -1,0 +1,24 @@
+import express from "express";
+import { serveFrontend } from "../../scripts/frontend.js";
+import { authRouter } from "./routes/auth.js";
+import { devicesRouter } from "./routes/devices.js";
+import { alertsRouter } from "./routes/alerts.js";
+import { authenticate } from "./middlewares/authenticate.js";
+import { errorHandler } from "./middlewares/error-handler.js";
+import { HttpError } from "./errors.js";
+import { authLimit } from "./middlewares/auth-limit.js";
+export const app = express();
+app.disable("x-powered-by");
+if (process.env.NODE_ENV === "production") app.set("trust proxy", 1);
+app.use(express.json({ limit: "16kb" }));
+app.use("/api", (_req, res, next) => {
+  res.set("Cache-Control", "no-store");
+  next();
+});
+serveFrontend(app, "api");
+app.get("/api/health", (_req, res) => res.json({ status: "ok" }));
+app.use("/api/auth", authLimit, authRouter);
+app.use("/api/devices", authenticate, devicesRouter);
+app.use("/api/alerts", authenticate, alertsRouter);
+app.use((_req, _res, next) => next(new HttpError(404, "Rota não encontrada.")));
+app.use(errorHandler);

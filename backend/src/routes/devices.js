@@ -1,0 +1,11 @@
+import { Router } from "express";
+import * as controller from "../controllers/devices.js";
+import { validId, validateDevice } from "../middlewares/validate.js";
+export const devicesRouter = Router();
+devicesRouter.get("/", controller.list);
+devicesRouter.get("/:id", validId, controller.read);
+devicesRouter.get("/:id/checks", validId, controller.history);
+devicesRouter.post("/:id/check", validId, controller.check);
+devicesRouter.post("/", validateDevice, controller.create);
+devicesRouter.patch("/:id", validId, validateDevice, controller.update);
+devicesRouter.delete("/:id", validId, controller.remove);

@@ -1,0 +1,68 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           Int      @id @default(autoincrement())
+  name         String
+  email        String   @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+  devices      Device[]
+}
+
+model Device {
+  id            Int       @id @default(autoincrement())
+  name          String
+  ip            String
+  type          String
+  location      String
+  status        String    @default("online")
+  userId        Int
+  user          User      @relation(fields: [userId], references: [id], onDelete: Restrict)
+  alerts        Alert[]
+  monitorMethod String    @default("none")
+  monitorPort   Int?
+  checkedAt     DateTime?
+  stateSince    DateTime?
+  latencyMs     Float?
+  failureCount  Int       @default(0)
+  probeRevision Int       @default(0)
+  checks        Check[]
+
+  @@unique([userId, ip])
+}
+
+model Alert {
+  id             Int       @id @default(autoincrement())
+  message        String
+  severity       String
+  status         String    @default("open")
+  createdAt      DateTime  @default(now())
+  deviceId       Int
+  device         Device    @relation(fields: [deviceId], references: [id], onDelete: Restrict)
+  source         String    @default("manual")
+  resolvedAt     DateTime?
+  handlingStatus String    @default("pending")
+  operatorNote   String    @default("")
+  followedUpAt   DateTime?
+
+  @@index([deviceId])
+}
+
+model Check {
+  id        Int      @id @default(autoincrement())
+  deviceId  Int
+  device    Device   @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  success   Boolean
+  latencyMs Float?
+  detail    String
+  checkedAt DateTime @default(now())
+
+  @@index([deviceId, checkedAt])
+}
