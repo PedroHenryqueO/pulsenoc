@@ -1,69 +1,279 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PulseNOC - Dashboard</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-900 text-white font-sans">
-
-    <!-- Navegação -->
-    <nav class="bg-slate-800 p-4 border-b border-slate-700 flex justify-between items-center">
-        <div class="text-2xl font-bold text-sky-400">PulseNOC 📈</div>
-        <div class="flex gap-4">
-            <a href="index.html" class="text-white font-semibold">Dashboard</a>
-            <a href="alerts.html" class="text-slate-300 hover:text-white">Alertas</a>
-            <a href="login.html" class="text-slate-300 hover:text-white">Sair</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel · PulseNOC</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/panel.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand"
+          ><img src="assets/logo.svg" alt="" width="36" height="36" />Pulse<span
+            >NOC</span
+          ></a
+        >
+        <nav aria-label="Navegação principal">
+          <a href="index.html" aria-current="page">Painel</a
+          ><a href="alerts.html">Alertas</a>
+        </nav>
+        <div id="session" class="session"></div>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">NETWORK OPERATIONS CENTER</p>
+          <h1>Painel</h1>
+          <p>Disponibilidade, respostas e incidentes da sua rede.</p>
         </div>
-    </nav>
-
-    <!-- Conteúdo Principal -->
-    <main class="p-8">
-        <h1 class="text-3xl font-semibold mb-6">Visão Geral da Rede</h1>
-        
-        <!-- Cards de Status -->
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <div class="bg-slate-800 p-6 rounded-lg border-l-4 border-green-500">
-                <h3 class="text-slate-400 text-sm">Hosts Online</h3>
-                <p class="text-4xl font-bold text-green-500">142</p>
+        <span class="demo-label" id="collection-mode"
+          >Carregando ambiente…</span
+        >
+      </div>
+      <p
+        id="feedback"
+        class="feedback"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></p>
+      <section class="stats" aria-label="Resumo da rede">
+        <article class="stat">
+          <div class="stat-label">
+            <span class="dot online"></span>Dispositivos online
+          </div>
+          <strong id="online-count">—</strong
+          ><span>Disponíveis no inventário</span>
+        </article>
+        <article class="stat">
+          <div class="stat-label">
+            <span class="dot offline"></span>Dispositivos offline
+          </div>
+          <strong id="offline-count">—</strong
+          ><span>Indisponíveis no inventário</span>
+        </article>
+        <article class="stat">
+          <div class="stat-label">
+            <span class="dot warning"></span>Alertas abertos
+          </div>
+          <strong id="open-count">—</strong><span>Incidentes a acompanhar</span>
+        </article>
+      </section>
+      <div class="monitor-grid">
+        <section class="card history-card" aria-labelledby="history-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">HISTÓRICO DE RESPOSTAS</p>
+              <h2 id="history-title">Disponibilidade observada</h2>
             </div>
-            <div class="bg-slate-800 p-6 rounded-lg border-l-4 border-red-500">
-                <h3 class="text-slate-400 text-sm">Hosts Offline</h3>
-                <p class="text-4xl font-bold text-red-500">3</p>
+            <label class="chart-device"
+              >Dispositivo<select
+                id="chart-device"
+                aria-label="Dispositivo do gráfico"
+              >
+                <option value="">Selecione um dispositivo</option>
+              </select></label
+            >
+          </div>
+          <div class="chart-metrics">
+            <div>
+              <span>Disponibilidade nas amostras</span
+              ><strong id="availability-value">—</strong>
             </div>
-            <div class="bg-slate-800 p-6 rounded-lg border-l-4 border-yellow-500">
-                <h3 class="text-slate-400 text-sm">Alertas Ativos</h3>
-                <p class="text-4xl font-bold text-yellow-500">7</p>
+            <div>
+              <span id="response-label">Última resposta</span
+              ><strong id="response-value">—</strong>
             </div>
+            <div>
+              <span>Tempo no estado observado</span
+              ><strong id="state-value">—</strong>
+            </div>
+          </div>
+          <div id="response-chart" class="response-chart">
+            <p class="empty">
+              Cadastre um dispositivo com ICMP ou TCP para começar a medir.
+            </p>
+          </div>
+          <p id="chart-caption" class="chart-caption">
+            O gráfico usa resultados salvos. Falhas e períodos sem coleta
+            aparecem como lacunas.
+          </p>
+        </section>
+        <aside class="card activity-card" aria-labelledby="activity-title">
+          <div class="card-heading">
+            <div>
+              <p class="eyebrow">CENTRAL DE OPERAÇÕES</p>
+              <h2 id="activity-title">Em acompanhamento</h2>
+            </div>
+            <a href="alerts.html" class="text-link">Ver alertas →</a>
+          </div>
+          <div id="recent-alerts" class="recent-alerts"></div>
+          <div class="collector-note">
+            <span class="collector-dot"></span>
+            <div>
+              <strong id="collector-label">Preparando coletor</strong>
+              <p id="collector-description">
+                Verificações realizadas pelo servidor.
+              </p>
+              <small id="updated-at">Aguardando atualização.</small>
+            </div>
+          </div>
+        </aside>
+      </div>
+      <section class="card" aria-labelledby="devices-title">
+        <div class="card-heading">
+          <div>
+            <h2 id="devices-title">Dispositivos</h2>
+            <p>Cadastre o alvo uma vez e acompanhe as verificações.</p>
+          </div>
+          <button id="new-device" class="primary" type="button">
+            + Novo dispositivo
+          </button>
         </div>
-
-        <!-- Tabela de Alertas -->
-        <div class="bg-slate-800 rounded-lg p-6">
-            <h2 class="text-xl font-semibold mb-4">Últimos Alertas (Fictícios)</h2>
-            <table class="w-full text-left">
-                <thead class="border-b border-slate-700">
-                    <tr>
-                        <th class="py-2">Dispositivo</th>
-                        <th class="py-2">Mensagem</th>
-                        <th class="py-2">Gravidade</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr class="border-b border-slate-700">
-                        <td class="py-3 text-sky-400">RTR-BORDA-01</td>
-                        <td class="py-3">Latência alta no link principal (> 150ms)</td>
-                        <td class="py-3"><span class="bg-yellow-500/20 text-yellow-500 px-2 py-1 rounded text-sm">Aviso</span></td>
-                    </tr>
-                <tr>
-                        <td class="py-3 text-sky-400">SW-CORE-DC</td>
-                        <td class="py-3">Porta Gi0/1 Down (Link para Server 02)</td>
-                        <td class="py-3"><span class="bg-red-500/20 text-red-500 px-2 py-1 rounded text-sm">Crítico</span></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="filters">
+          <label class="search"
+            >Buscar dispositivo<input
+              id="search"
+              type="search"
+              placeholder="Nome ou endereço IP"
+              maxlength="100"
+          /></label>
+          <label
+            >Status<select id="status-filter">
+              <option value="">Todos os status</option>
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+              <option value="unknown">Aguardando coleta</option>
+            </select></label
+          >
+          <button id="refresh" class="secondary" type="button">
+            Atualizar
+          </button>
         </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              Inventário de dispositivos
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Dispositivo</th>
+                <th scope="col">Endereço IP</th>
+                <th scope="col">Verificação</th>
+                <th scope="col">Status</th>
+                <th scope="col">Resposta</th>
+                <th scope="col">Última coleta</th>
+                <th scope="col" class="actions-heading">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="device-rows">
+              <tr>
+                <td colspan="7">Carregando dispositivos…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="device-total" class="table-footer"></p>
+      </section>
+      <p class="page-note" id="monitor-note">
+        ICMP verifica resposta ao ping; TCP verifica uma porta. Ausência de
+        resposta não comprova que o equipamento esteja desligado.
+      </p>
     </main>
-
-</body>
+    <dialog id="device-dialog" aria-labelledby="device-dialog-title">
+      <form id="device-form">
+        <div class="dialog-heading">
+          <h2 id="device-dialog-title">Novo dispositivo</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Fechar formulário"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Nome<input
+            name="name"
+            required
+            maxlength="80"
+            placeholder="Ex.: SW-LAB-01"
+        /></label>
+        <div class="form-grid">
+          <label
+            >Endereço IPv4<input
+              name="ip"
+              required
+              maxlength="15"
+              placeholder="192.168.10.5"
+              inputmode="decimal"
+          /></label>
+          <label
+            >Tipo<select name="type">
+              <option>Roteador</option>
+              <option>Switch</option>
+              <option>Servidor</option>
+              <option>Access point</option>
+              <option>Outro</option>
+            </select></label
+          >
+        </div>
+        <div class="form-grid">
+          <label
+            >Localização<input
+              name="location"
+              required
+              maxlength="80"
+              placeholder="Ex.: Laboratório 03"
+          /></label>
+          <label id="manual-status-field"
+            >Status<select name="status">
+              <option value="online">Online</option>
+              <option value="offline">Offline</option>
+            </select></label
+          >
+        </div>
+        <fieldset id="monitoring-fields" class="monitoring-fields" hidden>
+          <legend>Monitoramento automático</legend>
+          <div class="form-grid">
+            <label
+              >Método<select name="monitorMethod">
+                <option value="tcp">TCP · porta de um serviço</option>
+                <option value="icmp">ICMP · ping do equipamento</option>
+                <option value="none">Manual · somente inventário</option>
+              </select></label
+            >
+            <label id="monitor-port-field"
+              >Porta TCP<input
+                name="monitorPort"
+                type="number"
+                min="1"
+                max="65535"
+                value="443"
+                placeholder="443"
+            /></label>
+          </div>
+          <p class="field-help" id="monitor-help">
+            O servidor define o estado e guarda as medições. A primeira coleta
+            pode levar alguns segundos.
+          </p>
+        </fieldset>
+        <p class="form-error" id="device-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary" data-close>Cancelar</button
+          ><button type="submit" class="primary">Salvar dispositivo</button>
+        </div>
+      </form>
+    </dialog>
+    <footer class="site-footer">
+      <span>PulseNOC · Organização para sua rede.</span
+      ><span>Projeto acadêmico · IFPB 2026.2</span>
+    </footer>
+  </body>
 </html>

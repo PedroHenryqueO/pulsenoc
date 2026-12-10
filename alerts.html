@@ -1,69 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PulseNOC - Alertas</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-900 text-white font-sans">
-
-    <!-- Navegação -->
-    <nav class="bg-slate-800 p-4 border-b border-slate-700 flex justify-between items-center">
-        <div class="text-2xl font-bold text-sky-400">PulseNOC 📈</div>
-        <div class="flex gap-4">
-            <a href="index.html" class="text-slate-300 hover:text-white">Dashboard</a>
-            <a href="alerts.html" class="text-white font-semibold">Alertas</a>
-            <a href="login.html" class="text-slate-300 hover:text-white">Sair</a>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Alertas · PulseNOC</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/alerts.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Pular para o conteúdo</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand"
+          ><img src="assets/logo.svg" alt="" width="36" height="36" />Pulse<span
+            >NOC</span
+          ></a
+        >
+        <nav aria-label="Navegação principal">
+          <a href="index.html">Painel</a
+          ><a href="alerts.html" aria-current="page">Alertas</a>
+        </nav>
+        <div id="session" class="session"></div>
+      </div>
+    </header>
+    <main id="main" class="container">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">ACOMPANHAMENTO DE INCIDENTES</p>
+          <h1>Alertas</h1>
+          <p>Registre o que aconteceu e acompanhe a resolução.</p>
         </div>
-    </nav>
-
-    <!-- Conteúdo de Alertas -->
-    <main class="p-8">
-        <div class="flex justify-between items-center mb-6">
-            <h1 class="text-3xl font-semibold">Central de Alertas</h1>
-            <button class="bg-slate-700 hover:bg-slate-600 text-white px-4 py-2 rounded text-sm transition">
-                Atualizar Dados
-            </button>
+        <span class="demo-label">Incidentes da sua conta</span>
+      </div>
+      <p
+        id="feedback"
+        class="feedback"
+        role="status"
+        aria-live="polite"
+        hidden
+      ></p>
+      <section class="card" aria-labelledby="alerts-title">
+        <div class="card-heading">
+          <div>
+            <h2 id="alerts-title">Central de alertas</h2>
+            <p>Cada incidente está vinculado a um dispositivo.</p>
+          </div>
+          <button id="new-alert" class="primary" type="button">
+            + Novo alerta
+          </button>
         </div>
-        
-        <div class="bg-slate-800 rounded-lg overflow-hidden border border-slate-700">
-            <table class="w-full text-left border-collapse">
-                <thead class="bg-slate-900/50">
-                    <tr>
-                        <th class="py-3 px-4 text-slate-300 font-medium">Data / Hora</th>
-                        <th class="py-3 px-4 text-slate-300 font-medium">Host</th>
-                        <th class="py-3 px-4 text-slate-300 font-medium">IP</th>
-                        <th class="py-3 px-4 text-slate-300 font-medium">Incidente</th>
-                        <th class="py-3 px-4 text-slate-300 font-medium">Status</th>
-                    </tr>
-                </thead>
-                <tbody class="divide-y divide-slate-700">
-                    <tr class="hover:bg-slate-700/50 transition">
-                        <td class="py-3 px-4">20/08/2026 10:15</td>
-                        <td class="py-3 px-4 font-mono text-sky-400">SW-CORE-DC</td>
-                        <td class="py-3 px-4 font-mono text-sm">10.0.0.1</td>
-                        <td class="py-3 px-4">Queda de energia na PDU A</td>
-                        <td class="py-3 px-4"><span class="bg-red-500/20 text-red-500 px-2 py-1 rounded text-xs font-bold uppercase">Crítico</span></td>
-                    </tr>
-                    <tr class="hover:bg-slate-700/50 transition">
-                        <td class="py-3 px-4">20/08/2026 09:42</td>
-                        <td class="py-3 px-4 font-mono text-sky-400">RTR-BORDA-01</td>
-                        <td class="py-3 px-4 font-mono text-sm">192.168.254.2</td>
-                        <td class="py-3 px-4">Latência > 150ms no link ISP-1</td>
-                        <td class="py-3 px-4"><span class="bg-yellow-500/20 text-yellow-500 px-2 py-1 rounded text-xs font-bold uppercase">Aviso</span></td>
-                    </tr>
-                    <tr class="hover:bg-slate-700/50 transition">
-                        <td class="py-3 px-4">20/08/2026 08:30</td>
-                        <td class="py-3 px-4 font-mono text-sky-400">FW-PFSENSE</td>
-                        <td class="py-3 px-4 font-mono text-sm">10.0.0.254</td>
-                        <td class="py-3 px-4">Sincronização de regras concluída</td>
-                        <td class="py-3 px-4"><span class="bg-blue-500/20 text-blue-500 px-2 py-1 rounded text-xs font-bold uppercase">Info</span></td>
-                    </tr>
-                </tbody>
-            </table>
+        <div class="filters">
+          <label class="search"
+            >Buscar alerta<input
+              id="search"
+              type="search"
+              placeholder="Dispositivo, IP ou descrição"
+              maxlength="100"
+          /></label>
+          <label
+            >Situação<select id="status-filter">
+              <option value="">Todas as situações</option>
+              <option value="open">Aberto</option>
+              <option value="resolved">Resolvido</option>
+            </select></label
+          >
+          <label
+            >Gravidade<select id="severity-filter">
+              <option value="">Todas</option>
+              <option value="critical">Crítico</option>
+              <option value="warning">Aviso</option>
+              <option value="info">Informativo</option>
+            </select></label
+          >
+          <button id="refresh" class="secondary" type="button">
+            Atualizar
+          </button>
         </div>
+        <div class="table-scroll">
+          <table>
+            <caption class="sr-only">
+              Alertas registrados
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Dispositivo</th>
+                <th scope="col">Incidente</th>
+                <th scope="col">Gravidade</th>
+                <th scope="col">Situação</th>
+                <th scope="col">Registro</th>
+                <th scope="col" class="actions-heading">Ações</th>
+              </tr>
+            </thead>
+            <tbody id="alert-rows">
+              <tr>
+                <td colspan="6">Carregando alertas…</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p id="alert-total" class="table-footer"></p>
+      </section>
+      <p class="page-note">
+        Incidentes automáticos são abertos após falhas consecutivas e resolvidos
+        pelo coletor quando o alvo volta a responder. Você também pode registrar
+        incidentes manuais. Para remover um alvo que continua sem resposta,
+        desative sua coleta no cadastro; depois exclua o incidente e o
+        dispositivo.
+      </p>
     </main>
-
-</body>
+    <dialog id="alert-dialog" aria-labelledby="alert-dialog-title">
+      <form id="alert-form">
+        <div class="dialog-heading">
+          <h2 id="alert-dialog-title">Novo alerta</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Fechar formulário"
+          >
+            ×
+          </button>
+        </div>
+        <label
+          >Dispositivo<select name="deviceId" required>
+            <option value="">Selecione um dispositivo</option>
+          </select></label
+        >
+        <label
+          >Descrição do incidente<textarea
+            name="message"
+            required
+            maxlength="300"
+            rows="3"
+            placeholder="Descreva o que precisa ser acompanhado"
+          ></textarea>
+        </label>
+        <div class="form-grid">
+          <label
+            >Gravidade<select name="severity">
+              <option value="info">Informativo</option>
+              <option value="warning">Aviso</option>
+              <option value="critical">Crítico</option>
+            </select></label
+          ><label
+            >Situação<select name="status">
+              <option value="open">Aberto</option>
+              <option value="resolved">Resolvido</option>
+            </select></label
+          >
+        </div>
+        <p class="form-error" id="alert-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary" data-close>Cancelar</button
+          ><button type="submit" class="primary">Salvar alerta</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="followup-dialog" aria-labelledby="followup-title">
+      <form id="followup-form">
+        <div class="dialog-heading">
+          <h2 id="followup-title">Acompanhar alerta</h2>
+          <button
+            type="button"
+            class="icon-button"
+            data-close
+            aria-label="Fechar acompanhamento"
+          >
+            ×
+          </button>
+        </div>
+        <p id="followup-context" class="muted"></p>
+        <label
+          >Acompanhamento<select name="handlingStatus">
+            <option value="pending">Não verificado</option>
+            <option value="acknowledged">Verificado</option>
+            <option value="in_progress">Em tratamento</option>
+          </select></label
+        >
+        <label
+          >Anotação do operador<textarea
+            name="operatorNote"
+            rows="4"
+            maxlength="500"
+            placeholder="Ex.: Falha verificada. Conferindo a conexão Wi-Fi do equipamento."
+          ></textarea>
+        </label>
+        <p class="field-help" id="followup-help">
+          O acompanhamento registra seu atendimento. A recuperação do alvo
+          continua sendo determinada pelo coletor.
+        </p>
+        <p id="followup-error" class="form-error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" class="secondary" data-close>Cancelar</button>
+          <button type="submit" class="primary">Salvar acompanhamento</button>
+        </div>
+      </form>
+    </dialog>
+    <footer class="site-footer">
+      <span>PulseNOC · Organização para sua rede.</span
+      ><span>Projeto acadêmico · IFPB 2026.2</span>
+    </footer>
+  </body>
 </html>

@@ -1,0 +1,53 @@
+{
+  "name": "pulsenoc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Painel acadêmico de dispositivos e alertas de rede",
+  "engines": {
+    "node": ">=22.22"
+  },
+  "scripts": {
+    "etapa11": "node scripts/etapa11.js",
+    "check": "node scripts/check.js",
+    "configurar": "node scripts/configure.js",
+    "etapa12": "node --env-file=.env backend/src/server.js",
+    "db:generate": "prisma generate --schema backend/prisma/schema.prisma",
+    "db:migrate": "node --env-file=.env scripts/migrate.js",
+    "db:seed": "node --env-file=.env backend/prisma/seed.js",
+    "format": "prettier --write index.html alerts.html login.html css js scripts backend/src backend/prisma/seed.js",
+    "test:api": "node scripts/test-api.js",
+    "start": "node backend/src/server.js",
+    "db:cloud": "node scripts/migrate-cloud.js",
+    "demo:service": "node scripts/demo-service.js",
+    "test:monitor": "node scripts/test-monitor.js",
+    "test:probes": "node --test scripts/probes.test.js",
+    "test:cloud": "node scripts/test-cloud.js",
+    "demo:prepare": "node --env-file=.env scripts/seed-monitor.js",
+    "test:notifications": "node --test scripts/notifications.test.js"
+  },
+  "dependencies": {
+    "@libsql/client": "0.15.15",
+    "@prisma/adapter-libsql": "6.19.0",
+    "@prisma/client": "6.19.0",
+    "bcryptjs": "3.0.2",
+    "express": "5.1.0",
+    "json-server": "0.17.4",
+    "jsonwebtoken": "9.0.2"
+  },
+  "devDependencies": {
+    "prettier": "3.6.2",
+    "prisma": "6.19.0"
+  },
+  "allowScripts": {
+    "prisma@6.19.0": true,
+    "@prisma/client@6.19.0": true,
+    "@prisma/engines@6.19.0": true
+  },
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6",
+      "deepmerge-ts": "8.0.2"
+    }
+  }
+}

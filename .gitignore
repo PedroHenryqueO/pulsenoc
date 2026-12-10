@@ -1,0 +1,12 @@
+node_modules/
+.tools/
+.env*
+!.env.example
+*.db
+*.db-*
+*.sqlite*
+mock/db.json
+outputs/
+# Referências e cópias locais, preservadas fora da publicação.
+docs/referencias/
+docs/prototypes/original/

@@ -1,40 +1,90 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PulseNOC - Login</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-</head>
-<body class="bg-slate-900 text-white font-sans flex items-center justify-center h-screen">
-
-    <div class="bg-slate-800 p-8 rounded-lg shadow-lg w-full max-w-md border border-slate-700">
-        <div class="text-center mb-8">
-            <h1 class="text-3xl font-bold text-sky-400 mb-2">PulseNOC 📈</h1>
-            <p class="text-slate-400">Acesso Restrito - NOC</p>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Acesso · PulseNOC</title>
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script type="module" src="js/auth.js"></script>
+  </head>
+  <body>
+    <header class="auth-header">
+      <a href="index.html" class="brand"
+        ><img src="assets/logo.svg" alt="" width="36" height="36" />Pulse<span
+          >NOC</span
+        ></a
+      >
+    </header>
+    <main class="auth-main">
+      <section class="card auth-card">
+        <p class="eyebrow">ACESSO AO PULSENOC</p>
+        <h1 id="auth-title">Bem-vindo de volta</h1>
+        <p id="auth-description">
+          Entre para acompanhar disponibilidade, medições e incidentes.
+        </p>
+        <div class="auth-tabs" role="tablist" aria-label="Tipo de acesso">
+          <button
+            type="button"
+            id="login-tab"
+            role="tab"
+            aria-selected="true"
+            aria-controls="auth-form"
+          >
+            Entrar</button
+          ><button
+            type="button"
+            id="register-tab"
+            role="tab"
+            aria-selected="false"
+            aria-controls="auth-form"
+          >
+            Criar conta
+          </button>
         </div>
-
-        <!-- O formulário aponta para o index.html ao ser enviado -->
-        <form action="index.html">
-            <div class="mb-4">
-                <label for="username" class="block text-sm font-medium text-slate-300 mb-1">Usuário / E-mail</label>
-                <input type="text" id="username" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 text-white" placeholder="admin@pulsenoc.local" required>
-            </div>
-            
-            <div class="mb-6">
-                <label for="password" class="block text-sm font-medium text-slate-300 mb-1">Senha</label>
-                <input type="password" id="password" class="w-full px-4 py-2 bg-slate-700 border border-slate-600 rounded focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 text-white" placeholder="••••••••" required>
-            </div>
-
-            <button type="submit" class="w-full bg-sky-500 hover:bg-sky-600 text-white font-bold py-2 px-4 rounded transition duration-200">
-                Entrar no Sistema
-            </button>
+        <p
+          id="feedback"
+          class="feedback"
+          role="status"
+          aria-live="polite"
+          hidden
+        ></p>
+        <form id="auth-form">
+          <label id="name-field" hidden
+            >Nome<input name="name" maxlength="80" autocomplete="name"
+          /></label>
+          <label
+            >E-mail<input
+              name="email"
+              type="email"
+              required
+              maxlength="160"
+              autocomplete="username"
+              placeholder="voce@exemplo.com"
+          /></label>
+          <label
+            >Senha<input
+              name="password"
+              type="password"
+              required
+              minlength="8"
+              maxlength="72"
+              autocomplete="current-password"
+              placeholder="No mínimo 8 caracteres"
+          /></label>
+          <button class="primary" type="submit" id="auth-submit">
+            Entrar no PulseNOC
+          </button>
         </form>
-
-        <div class="mt-4 text-center">
-            <a href="#" class="text-sm text-sky-400 hover:underline">Esqueceu a senha?</a>
-        </div>
-    </div>
-
-</body>
+        <p>
+          Projeto acadêmico · Verificações ICMP e TCP com histórico de
+          respostas.
+        </p>
+      </section>
+    </main>
+    <footer class="site-footer">
+      <span>PulseNOC · Organização para sua rede.</span
+      ><span>Projeto acadêmico · IFPB 2026.2</span>
+    </footer>
+  </body>
 </html>

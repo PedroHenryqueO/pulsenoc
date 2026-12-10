@@ -1,0 +1,713 @@
+{
+  "devices": [
+    {
+      "id": "1",
+      "name": "RTR-BORDA-01",
+      "ip": "192.168.10.1",
+      "type": "Roteador",
+      "location": "Sala de redes",
+      "status": "online"
+    },
+    {
+      "id": "2",
+      "name": "SW-CORE-01",
+      "ip": "192.168.10.2",
+      "type": "Switch",
+      "location": "Laboratório 03",
+      "status": "online"
+    },
+    {
+      "id": "3",
+      "name": "SRV-ARQUIVOS",
+      "ip": "192.168.10.10",
+      "type": "Servidor",
+      "location": "Sala de redes",
+      "status": "offline"
+    },
+    {
+      "id": "4",
+      "name": "AP-LAB-03",
+      "ip": "192.168.10.20",
+      "type": "Access point",
+      "location": "Laboratório 03",
+      "status": "online"
+    }
+  ],
+  "alerts": [
+    {
+      "id": "1",
+      "deviceId": "3",
+      "message": "Servidor indisponível durante manutenção programada.",
+      "severity": "critical",
+      "status": "open",
+      "createdAt": "2026-12-07T11:30:00Z",
+      "handlingStatus": "pending",
+      "operatorNote": "",
+      "followedUpAt": null
+    },
+    {
+      "id": "2",
+      "deviceId": "1",
+      "message": "Operador registrou lentidão no link principal.",
+      "severity": "warning",
+      "status": "open",
+      "createdAt": "2026-12-07T12:00:00Z",
+      "handlingStatus": "pending",
+      "operatorNote": "",
+      "followedUpAt": null
+    },
+    {
+      "id": "3",
+      "deviceId": "2",
+      "message": "Configuração do switch revisada.",
+      "severity": "info",
+      "status": "resolved",
+      "createdAt": "2026-12-06T13:00:00Z",
+      "handlingStatus": "pending",
+      "operatorNote": "",
+      "followedUpAt": null
+    }
+  ],
+  "checks": [
+    {
+      "id": 1,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 5,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:00.0000000-03:00"
+    },
+    {
+      "id": 2,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 12,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:15.0000000-03:00"
+    },
+    {
+      "id": 3,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 7,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:30.0000000-03:00"
+    },
+    {
+      "id": 4,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 14,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:45.0000000-03:00"
+    },
+    {
+      "id": 5,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 9,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:00.0000000-03:00"
+    },
+    {
+      "id": 6,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 4,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:15.0000000-03:00"
+    },
+    {
+      "id": 7,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 11,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:30.0000000-03:00"
+    },
+    {
+      "id": 8,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 6,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:45.0000000-03:00"
+    },
+    {
+      "id": 9,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 13,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:00.0000000-03:00"
+    },
+    {
+      "id": 10,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 8,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:15.0000000-03:00"
+    },
+    {
+      "id": 11,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 15,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:30.0000000-03:00"
+    },
+    {
+      "id": 12,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 10,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:45.0000000-03:00"
+    },
+    {
+      "id": 13,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 5,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:00.0000000-03:00"
+    },
+    {
+      "id": 14,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 12,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:15.0000000-03:00"
+    },
+    {
+      "id": 15,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 7,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:30.0000000-03:00"
+    },
+    {
+      "id": 16,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 14,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:45.0000000-03:00"
+    },
+    {
+      "id": 17,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 9,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:00.0000000-03:00"
+    },
+    {
+      "id": 18,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 4,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:15.0000000-03:00"
+    },
+    {
+      "id": 19,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 11,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:30.0000000-03:00"
+    },
+    {
+      "id": 20,
+      "deviceId": "1",
+      "success": true,
+      "latencyMs": 6,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:45.0000000-03:00"
+    },
+    {
+      "id": 21,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 6,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:00.0000000-03:00"
+    },
+    {
+      "id": 22,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 13,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:15.0000000-03:00"
+    },
+    {
+      "id": 23,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 8,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:30.0000000-03:00"
+    },
+    {
+      "id": 24,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 15,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:45.0000000-03:00"
+    },
+    {
+      "id": 25,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 10,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:00.0000000-03:00"
+    },
+    {
+      "id": 26,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 5,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:15.0000000-03:00"
+    },
+    {
+      "id": 27,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 12,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:30.0000000-03:00"
+    },
+    {
+      "id": 28,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 7,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:45.0000000-03:00"
+    },
+    {
+      "id": 29,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 14,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:00.0000000-03:00"
+    },
+    {
+      "id": 30,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 9,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:15.0000000-03:00"
+    },
+    {
+      "id": 31,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 4,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:30.0000000-03:00"
+    },
+    {
+      "id": 32,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 11,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:45.0000000-03:00"
+    },
+    {
+      "id": 33,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 6,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:00.0000000-03:00"
+    },
+    {
+      "id": 34,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 13,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:15.0000000-03:00"
+    },
+    {
+      "id": 35,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 8,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:30.0000000-03:00"
+    },
+    {
+      "id": 36,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 15,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:45.0000000-03:00"
+    },
+    {
+      "id": 37,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 10,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:00.0000000-03:00"
+    },
+    {
+      "id": 38,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 5,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:15.0000000-03:00"
+    },
+    {
+      "id": 39,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 12,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:30.0000000-03:00"
+    },
+    {
+      "id": 40,
+      "deviceId": "2",
+      "success": true,
+      "latencyMs": 7,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:45.0000000-03:00"
+    },
+    {
+      "id": 41,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:00.0000000-03:00"
+    },
+    {
+      "id": 42,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:15.0000000-03:00"
+    },
+    {
+      "id": 43,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:30.0000000-03:00"
+    },
+    {
+      "id": 44,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:45.0000000-03:00"
+    },
+    {
+      "id": 45,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:00.0000000-03:00"
+    },
+    {
+      "id": 46,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:15.0000000-03:00"
+    },
+    {
+      "id": 47,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:30.0000000-03:00"
+    },
+    {
+      "id": 48,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:45.0000000-03:00"
+    },
+    {
+      "id": 49,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:00.0000000-03:00"
+    },
+    {
+      "id": 50,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:15.0000000-03:00"
+    },
+    {
+      "id": 51,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:30.0000000-03:00"
+    },
+    {
+      "id": 52,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:45.0000000-03:00"
+    },
+    {
+      "id": 53,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:00.0000000-03:00"
+    },
+    {
+      "id": 54,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:15.0000000-03:00"
+    },
+    {
+      "id": 55,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:30.0000000-03:00"
+    },
+    {
+      "id": 56,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:45.0000000-03:00"
+    },
+    {
+      "id": 57,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:00.0000000-03:00"
+    },
+    {
+      "id": 58,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:15.0000000-03:00"
+    },
+    {
+      "id": 59,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:30.0000000-03:00"
+    },
+    {
+      "id": 60,
+      "deviceId": "3",
+      "success": false,
+      "latencyMs": null,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:45.0000000-03:00"
+    },
+    {
+      "id": 61,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 8,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:00.0000000-03:00"
+    },
+    {
+      "id": 62,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 15,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:15.0000000-03:00"
+    },
+    {
+      "id": 63,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 10,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:30.0000000-03:00"
+    },
+    {
+      "id": 64,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 5,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:00:45.0000000-03:00"
+    },
+    {
+      "id": 65,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 12,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:00.0000000-03:00"
+    },
+    {
+      "id": 66,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 7,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:15.0000000-03:00"
+    },
+    {
+      "id": 67,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 14,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:30.0000000-03:00"
+    },
+    {
+      "id": 68,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 9,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:01:45.0000000-03:00"
+    },
+    {
+      "id": 69,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 4,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:00.0000000-03:00"
+    },
+    {
+      "id": 70,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 11,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:15.0000000-03:00"
+    },
+    {
+      "id": 71,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 6,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:30.0000000-03:00"
+    },
+    {
+      "id": 72,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 13,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:02:45.0000000-03:00"
+    },
+    {
+      "id": 73,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 8,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:00.0000000-03:00"
+    },
+    {
+      "id": 74,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 15,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:15.0000000-03:00"
+    },
+    {
+      "id": 75,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 10,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:30.0000000-03:00"
+    },
+    {
+      "id": 76,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 5,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:03:45.0000000-03:00"
+    },
+    {
+      "id": 77,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 12,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:00.0000000-03:00"
+    },
+    {
+      "id": 78,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 7,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:15.0000000-03:00"
+    },
+    {
+      "id": 79,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 14,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:30.0000000-03:00"
+    },
+    {
+      "id": 80,
+      "deviceId": "4",
+      "success": true,
+      "latencyMs": 9,
+      "detail": "Amostra fictícia para a Etapa 1.1",
+      "checkedAt": "2026-12-09T09:04:45.0000000-03:00"
+    }
+  ]
+}
